@@ -173,6 +173,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 #mbar i{display:block;height:2px;width:0;background:var(--gold);position:relative}
 #mbar i::after{content:'';position:absolute;right:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
 #cue{all:unset;position:absolute;left:50%;transform:translateX(-50%);bottom:2.2vh;padding:8px 16px;text-align:center;font-size:11px;letter-spacing:.3em;white-space:nowrap;color:var(--soft);cursor:pointer;z-index:5}
+#cue .up{display:none;animation-name:nudgeU;margin-bottom:.35em}#cue.touch .up{display:block}
+@keyframes nudgeU{0%,100%{transform:rotate(180deg) translateY(0);opacity:.5}50%{transform:rotate(180deg) translateY(6px);opacity:1}}
 #cue span{display:block;font-size:24px;letter-spacing:0;line-height:.8;color:var(--ink);animation:nudge 2.4s ease-in-out infinite}
 #ui{transition:opacity .5s}#ui.top{bottom:auto;top:2.4vh}
 @media(max-width:700px){#cue{left:auto;right:3.8vw;transform:none;bottom:13vh;padding:8px 0;text-align:right}#cue span{text-align:right;padding-right:.1em}}
@@ -247,11 +249,11 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
   <div id="ptabs"><button data-v="talk" class="on">TALK</button><button data-v="stars">STARS</button></div>
   </div>
   <canvas id="grain"></canvas>
-  <button id="cue"><b style="font-weight:inherit">SCROLL</b><span>⌄</span></button>
+  <button id="cue"><span class="up">⌄</span><b style="font-weight:inherit">SCROLL</b><span>⌄</span></button>
   <div id="mini"><button id="mpp" aria-label="pause">❚❚</button><span id="mtime">0:00</span><div id="mbar"><i></i></div><span id="mdur">0:00</span></div>
   <audio id="bed" loop preload="none" src="assets/bed.mp3"></audio>
   <audio id="ep" preload="none"></audio>
-  <div id="ui"><button id="snd">SOUND · OFF</button></div>
+  <div id="ui"><button id="snd">SOUND ON</button></div>
 </div></div>
 <script>
 const FALLBACK={"date": "2026-12-11", "date_label": "december 11", "hook": ["the timing", "wasn't random."], "sub": "the calm read, in 7 minutes", "hook_story": 0, "minutes": 7, "stories": [{"title": "cyberattacks on unemployment systems", "lead": "Cyberattacks hit unemployment and payroll systems in at least seventeen states over the past week."}, {"title": "israel's new prime minister", "lead": "Israel has a new prime minister."}, {"title": "russian strikes kill twenty-nine", "lead": "Russian strikes across Ukraine killed twenty-nine people on Friday."}, {"title": "milwaukee mosque shooting", "lead": "A shooting was reported at a mosque in Milwaukee this morning."}, {"title": "macaque punch dies at zoo", "lead": "A young macaque monkey named Punch has died at a zoo in Japan's Chiba Prefecture."}, {"title": "federal hemp thc ban", "lead": "A federal ban on hemp-derived THC products took effect this week."}, {"title": "guggenheim abu dhabi opens", "lead": "The Guggenheim Abu Dhabi opened to the public today."}], "audio": "today.mp3"};
@@ -430,15 +432,15 @@ const g=$('grain');(function(){g.width=g.height=256;const x=g.getContext('2d'),i
   for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}x.putImageData(im,0,0);
   const gu=`url(${g.toDataURL()})`;g.style.background=gu;document.documentElement.style.setProperty('--grain',gu);g.getContext('2d').clearRect(0,0,256,256)})();
 /* sound — the Still bed (Standard master), looped quietly */
-const bed=$('bed');bed.volume=0;let bedOn=false,bedF=0;
-const bedTo=v=>{cancelAnimationFrame(bedF);const step=()=>{const d=v-bed.volume;if(Math.abs(d)<.01){bed.volume=v;if(v===0)bed.pause();return}bed.volume=cl(bed.volume+Math.sign(d)*.006);bedF=requestAnimationFrame(step)};if(v>0)bed.play().catch(()=>{});step()};
+const bed=$('bed');bed.volume=0;let bedOn=false,bedF=0,bv=0;const VOLRO=bed.volume!==0;   /* iPhones ignore volume: there, on/off is immediate */
+const bedTo=v=>{cancelAnimationFrame(bedF);const step=()=>{const d=v-bv;if(VOLRO||Math.abs(d)<.02){bv=v;bed.volume=v;if(v===0)bed.pause();return}bv=cl(bv+Math.sign(d)*.012);bed.volume=bv;bedF=requestAnimationFrame(step)};if(v>0)bed.play().catch(()=>{});step()};
 let bedWant=true;try{if(localStorage.getItem('still-sound')==='off')bedWant=false}catch(e){}
-const bedSet=on=>{bedOn=on;bedTo(on?.5:0);$('snd').textContent='SOUND · '+(on?'ON':'OFF')};
+const bedSet=on=>{bedOn=on;bedTo(on?1:0);$('snd').textContent=on?'SOUND OFF':'SOUND ON'};   /* the label names what a tap will do */
 $('snd').onclick=()=>{bedWant=!bedOn;try{localStorage.setItem('still-sound',bedWant?'on':'off')}catch(e){}bedSet(bedWant)};
 const bedStart=e=>{if(e&&e.target&&e.target.closest&&e.target.closest('#snd,#lhere,#mini'))return;
   if(bedWant&&!bedOn&&ep.paused){bed.play().then(()=>{bedSet(true);BEDEV.forEach(v=>removeEventListener(v,bedStart))}).catch(()=>{})}};
 const BEDEV=['pointerdown','pointerup','click','keydown','touchend','wheel'];BEDEV.forEach(v=>addEventListener(v,bedStart,{passive:true}));
-const TOUCH=matchMedia('(hover:none)').matches;$('snd').textContent=bedWant?(TOUCH?'TAP FOR SOUND':'SOUND · OFF'):'SOUND · OFF';   /* phones only allow sound after a tap — say so plainly */
+const TOUCH=matchMedia('(hover:none)').matches;$('snd').textContent='SOUND ON';   /* phones only allow sound after a tap — say so plainly */
 /* the scripted conversation — nothing is sent in this prototype */
 const thread=$('thread');
 let GEN=0;
@@ -470,7 +472,7 @@ $('tpriv').onclick=()=>say('we keep your email only if you give it, and your wor
 /* listen here — tonight's episode, on the page */
 const ep=$('ep'),mini=$('mini'),fmt=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
 const setPP=()=>{$('mpp').textContent=ep.paused?'▶':'❚❚';$('lhere').innerHTML=ep.paused?(ep.currentTime>0?'▶&nbsp; resume':'▶&nbsp; listen here'):'❚❚&nbsp; playing'};
-const toggleEp=()=>{if(ep.paused){if(bedOn){bedOn=false;bedTo(0);$('snd').textContent='SOUND · OFF'}ep.play();mini.classList.add('on')}else ep.pause()};
+const toggleEp=()=>{if(ep.paused){if(bedOn){bedOn=false;bedTo(0);$('snd').textContent='SOUND ON'}ep.play();mini.classList.add('on')}else ep.pause()};
 $('lhere').onclick=e=>{e.preventDefault();toggleEp()};$('mpp').onclick=toggleEp;
 ep.addEventListener('play',setPP);ep.addEventListener('pause',setPP);ep.addEventListener('ended',()=>{setPP();mini.classList.remove('on')});
 ep.addEventListener('timeupdate',()=>{$('mtime').textContent=fmt(ep.currentTime);$('mdur').textContent=fmt(ep.duration);$('mbar').firstElementChild.style.width=(ep.currentTime/(ep.duration||1)*100)+'%'});
@@ -568,7 +570,7 @@ function frame(t){
 const RESTS=()=>[0,...ABOUT.map((_,j)=>A0+(j+.6)*SLOT),...STORIES.map((_,j)=>S0P+(j+.6)*SLOT),S0P+(STORIES.length+.55)*SLOT,.980].map(x=>x*SPLIT).concat([SPLIT+(1-SPLIT)*.33,1]);
 /* one gesture, one page. Every swipe / wheel flick / key carries the camera to the NEXT resting page and stops there —
    no leftover momentum can spill into the page after. A finger held on the glass still scrubs the animation by hand. */
-let UITOP=false,ri=0,nav=null,navT=0;
+let UITOP=false,ri=0,nav=null,navT=0,riT=0;
 const io=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
 const segDur=lo=>{const n=RESTS().length;return lo===0?7400:lo===n-4?9000:lo===n-3?3400:lo===n-2?3800:2700};
 const segPos=(lo,u)=>{const R=RESTS();if(lo===0){const Pm=.203*SPLIT;return u<.64?Pm*io(u/.64):Pm+(R[1]-Pm)*io((u-.64)/.36)}   // cover → first page: the mast arrives briskly, a breath, then the first line surfaces calmly
@@ -577,18 +579,18 @@ function navTick(t){const dt=Math.min(60,t-(navT||t));navT=t;if(!nav)return;
   if(nav.jump){nav.u=Math.min(1,nav.u+dt/nav.D);target=nav.a+(nav.b-nav.a)*io(nav.u);if(nav.u>=1){ri=nav.to;nav=null}return}
   if(nav.v){nav.u=cl(nav.u+nav.v*dt/(segDur(nav.lo)*(nav.v<0?.6:1))*(nav.boost||1))}
   target=segPos(nav.lo,nav.u);
-  if(nav.v>0&&nav.u>=1){ri=nav.lo+1;nav=null}else if(nav.v<0&&nav.u<=0){ri=nav.lo;nav=null}}
+  if(nav.v>0&&nav.u>=1){ri=nav.lo+1;nav=null;riT=t}else if(nav.v<0&&nav.u<=0){ri=nav.lo;nav=null;riT=t}}
 function step(d){const n=RESTS().length;
-  if(nav){if(nav.jump)return;if(nav.v===d){nav.boost=2.2;return}if(nav.v){nav.v=d;nav.boost=1}return}
+  if(nav){if(nav.jump)return;if(nav.v===d){if(nav.lo>0)nav.boost=1.8;return}if(nav.v){nav.v=d;nav.boost=1}return}
   const lo=d>0?ri:ri-1;if(lo<0||lo>n-2)return;nav={lo,u:d>0?0:1,v:d,boost:1}}
 function jump(to){const R=RESTS();if(nav&&nav.jump&&nav.to===to)return;const a=target,b=R[to];if(Math.abs(a-b)<1e-4){ri=to;nav=null;return}
   nav={jump:true,a,b,to,u:0,D:Math.min(6500,1500+Math.abs(b-a)*9000)}}
 $('cue').onclick=()=>step(1);
-stage.addEventListener('click',e=>{if(!nav&&ri===RESTS().length-2&&!e.target.closest('#ui,#mini'))step(1)});   /* the closed phone: a tap opens it */
+stage.addEventListener('click',e=>{if(!nav&&ri===RESTS().length-2&&navT-riT>700&&!e.target.closest('#ui,#mini'))step(1)});   /* the closed phone: a tap opens it */
 $('more').onclick=()=>step(1);
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
   document.documentElement.classList.add('live');scrollTo(0,0);
-  if(TOUCH)$('cue').firstChild.textContent='SWIPE UP';
+  if(TOUCH){$('cue').querySelector('b').textContent='SWIPE UP';$('cue').classList.add('touch')}
   const inner=e=>{const th=e.target.closest&&e.target.closest('#thread,textarea');return th&&th.scrollHeight>th.clientHeight+2};
   /* wheel + trackpad: a flick is one step; its inertial tail is ignored until it dies down or a clearly new flick arrives */
   let wLast=0,wAbs=0,wLock=0;
@@ -602,7 +604,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
   addEventListener('touchstart',e=>{if(e.touches.length>1||inner(e)){ty=null;return}ty=e.touches[0].clientY;tdrag=false;tbusy=!!(nav&&(nav.jump||nav.v))},{passive:true});
   addEventListener('touchmove',e=>{if(ty===null)return;e.preventDefault();const dy=ty-e.touches[0].clientY;if(tbusy||Math.abs(dy)<8)return;
     const d=dy>0?1:-1,lo=d>0?ri:ri-1,n=RESTS().length;if(lo<0||lo>n-2){if(tdrag){nav=null;target=RESTS()[ri]}return}
-    const f=Math.min(.92,(Math.abs(dy)-8)/(H*.85));tdrag=true;nav={lo,u:d>0?f:1-f,v:0,d,boost:1}},{passive:false});
+    const f=Math.min(lo===0?.04:.2,(Math.abs(dy)-8)/(H*.85));tdrag=true;nav={lo,u:d>0?f:1-f,v:0,d,boost:1}},{passive:false});
   addEventListener('touchend',e=>{if(ty===null)return;const dy=ty-(e.changedTouches[0]?e.changedTouches[0].clientY:ty);ty=null;
     if(tbusy){if(Math.abs(dy)>30)step(dy>0?1:-1);return}
     if(tdrag&&nav&&!nav.jump&&nav.v===0){nav.v=Math.abs(dy)>34?nav.d:-nav.d}tdrag=false},{passive:true});
