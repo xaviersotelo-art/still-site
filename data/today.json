@@ -1,0 +1,42 @@
+{
+ "date": "2026-12-11",
+ "date_label": "december 11",
+ "hook": [
+  "the timing",
+  "wasn't random."
+ ],
+ "sub": "the calm read, in 7 minutes",
+ "hook_story": 0,
+ "minutes": 7,
+ "stories": [
+  {
+   "title": "cyberattacks on unemployment systems",
+   "lead": "Cyberattacks hit unemployment and payroll systems in at least seventeen states over the past week."
+  },
+  {
+   "title": "israel's new prime minister",
+   "lead": "Israel has a new prime minister."
+  },
+  {
+   "title": "russian strikes kill twenty-nine",
+   "lead": "Russian strikes across Ukraine killed twenty-nine people on Friday."
+  },
+  {
+   "title": "milwaukee mosque shooting",
+   "lead": "A shooting was reported at a mosque in Milwaukee this morning."
+  },
+  {
+   "title": "macaque punch dies at zoo",
+   "lead": "A young macaque monkey named Punch has died at a zoo in Japan's Chiba Prefecture."
+  },
+  {
+   "title": "federal hemp thc ban",
+   "lead": "A federal ban on hemp-derived THC products took effect this week."
+  },
+  {
+   "title": "guggenheim abu dhabi opens",
+   "lead": "The Guggenheim Abu Dhabi opened to the public today."
+  }
+ ],
+ "audio": "today.mp3"
+}
