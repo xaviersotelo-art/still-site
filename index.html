@@ -191,7 +191,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 <h2>Still is the day's news, read like it isn't trying to scare you.</h2><p>One short episode each evening. The same hard stories everyone else covers — told plainly, paced with a long, deliberate breath between each one, over a quiet sound. Calm because of how it's delivered, not because anything was hidden from you.</p>
 <h2>In tonight's broadcast</h2><ol id="plainStories"></ol>
 <p><a href="https://www.youtube.com/@stillthenews">Listen on YouTube</a> · <a href="https://podcasts.apple.com/podcast/still/id1896927298">Apple Podcasts</a> · <a href="https://open.spotify.com/show/033yAfW0ijBvyCBT4YOzzg">Spotify</a></p>
-<h2>One quiet email each evening.</h2>
+<h2>Announcements and special updates, by email.</h2>
 <form action="https://buttondown.com/api/emails/embed-subscribe/stillthenews" method="post" target="_blank"><input type="email" name="email" placeholder="you@example.com" required><button>Subscribe</button></form>
 <p class="k" style="margin-top:3em"><a href="https://www.instagram.com/still.the.news">INSTAGRAM</a> · <a href="https://www.facebook.com/stillthenews">FACEBOOK</a> · <a href="https://x.com/stillthenews">X</a></p>
 </main>
@@ -300,7 +300,7 @@ let RC=[],runS=[];
 function buildRing(){                          // flat ticker: one orbit line that stops at each title and picks up after it
   let fs=W*.082;const mc=document.createElement('canvas').getContext('2d');const setF=()=>mc.font=`400 ${fs}px 'Bodoni Moda', Didot, serif`;setF();
   const widest=Math.max(...STORIES.map(s=>mc.measureText(s[0]).width));if(widest>W*.86){fs*=W*.86/widest;setF()}
-  const NARROW=W<700;if(NARROW){fs=W*.092}
+  const NARROW=W<700;if(NARROW){fs=W*(SHORT?.069:.092)}   /* Duo-shaped screens: the title sits 25% smaller under the eased mast */
   const pad=fs*.42,gap=Math.max(W*.22,fs*2);run.style.fontSize=fs+'px';
   const ln=w=>`<i style="width:${w}px;margin:0 ${pad}px"></i>`;
   const st=NARROW?` style="white-space:normal;max-width:${W*.8}px;text-align:center;line-height:1.06;text-wrap:balance"`:'';
@@ -459,10 +459,10 @@ const field=(label,ph,area)=>new Promise(r=>{const f=document.createElement('div
 const LIVE=/stillthenews\.com$|netlify\.app$/.test(location.hostname);
 const subscribe=em=>{if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return false;if(LIVE){$('bdf').email.value=em;$('bdf').submit()}return true};
 const sendVoice=d=>{if(!LIVE)return;fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'still-voices',...d}).toString()}).catch(()=>{})};
-async function emailStep(){await say('one quiet email each evening. unsubscribe anytime.',500);
+async function emailStep(){await say('only announcements and special updates. never a daily email. unsubscribe anytime.',500);
   let ok=false,em='';while(!ok){em=await field('EMAIL','you@example.com');ok=subscribe(em);if(!ok)await say("that doesn't look like an email. try once more?",400)}
-  await say('check your inbox. confirm your email and the first one arrives tomorrow evening.',600);return em}
-async function converse(){GEN++;$('tback').classList.remove('on');thread.innerHTML='';await say('the world is still.',700);await say('what brings you here?',1500);
+  await say("check your inbox to confirm. we'll only write when there is something worth saying.",600);return em}
+async function converse(){GEN++;$('tback').classList.remove('on');thread.innerHTML='';await say('the world is still.',800);await say('what brings you here?',2400);
   {const g0=GEN;await new Promise(r=>setTimeout(r,1000));if(g0!==GEN)return}
   const c=await chips(['keep me in the loop','I have a story','I have an idea']);
   $('tback').classList.add('on');
@@ -470,7 +470,7 @@ async function converse(){GEN++;$('tback').classList.remove('on');thread.innerHT
   else{const story=c==='I have a story';await say(story?'how has the news been sitting with you?':'what would you change, or wish the news did differently?',600);
     const msg=await field(story?'YOUR STORY':'YOUR IDEA','take your time',true);let share='';
     if(story){await say('may we share this, without your name?',600);share=await chips(['yes','no'])}
-    await say(story?'thank you.':'noted. quietly.',500);await say('want the evening email too?',900);
+    await say(story?'thank you.':'noted. quietly.',500);await say('want the occasional update too?',900);
     let em='';if(await chips(['yes','not now'])==='yes')em=await emailStep();
     if(msg)sendVoice({kind:story?'story':'idea',message:msg,share,email:em})}
   $('tback').classList.remove('on');
