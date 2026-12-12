@@ -275,7 +275,7 @@ function boot(DATA){
   document.querySelectorAll('#date,#card .mh .d').forEach(e=>e.textContent=DATA.date_label+' broadcast');
   document.querySelector('#ph .hd .s').textContent=(FRESH?'TONIGHT · ':'')+up;document.querySelector('#ph .cd').textContent=up;
   document.querySelector('#plain .k').textContent=up+' BROADCAST';document.getElementById('runlbl').textContent='IN '+WHEN+' BROADCAST';
-  document.getElementById('ep').src=DATA_BASE+(DATA.audio||'today.mp3');
+  document.getElementById('ep').crossOrigin='anonymous';document.getElementById('ep').src=DATA_BASE+(DATA.audio||'today.mp3');
 
 const $=id=>document.getElementById(id), cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const seg=(p,a,b)=>cl((p-a)/(b-a)), sm=x=>x*x*(3-2*x);
@@ -439,12 +439,23 @@ const g=$('grain');(function(){g.width=g.height=256;const x=g.getContext('2d'),i
   const gu=`url(${g.toDataURL()})`;g.style.background=gu;document.documentElement.style.setProperty('--grain',gu);g.getContext('2d').clearRect(0,0,256,256)})();
 /* sound — the Still bed (Standard master), looped quietly */
 const bed=$('bed');bed.volume=0;let bedOn=false,bedF=0,bv=0;const VOLRO=bed.volume!==0;   /* iPhones ignore volume: there, on/off is immediate */
-const bedTo=v=>{cancelAnimationFrame(bedF);const step=()=>{const d=v-bv;if(VOLRO||Math.abs(d)<.02){bv=v;bed.volume=v;if(v===0)bed.pause();return}bv=cl(bv+Math.sign(d)*.012);bed.volume=bv;bedF=requestAnimationFrame(step)};if(v>0)bed.play().catch(()=>{});step()};
+/* fades: both sounds run through gain nodes, so they can ease in and out even on iPhones (which ignore plain volume) */
+let AC=null,gB=null,gE=null,bedP=0,epP=0;
+const acInit=()=>{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C||AC===false)return;
+    try{AC=new C();gB=AC.createGain();gE=AC.createGain();gB.gain.value=0;gE.gain.value=0;
+      AC.createMediaElementSource(bed).connect(gB);gB.connect(AC.destination);AC.createMediaElementSource($('ep')).connect(gE);gE.connect(AC.destination);
+      bed.volume=1;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}}catch(e){AC=false;return}}
+  if(AC&&AC.state!=='running')AC.resume().catch(()=>{})};
+const ramp=(g,v,s,d=0)=>{const t=AC.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);if(d)g.gain.setValueAtTime(g.gain.value,t+d);g.gain.linearRampToValueAtTime(v,t+d+s)};
+['pointerdown','keydown','touchend'].forEach(v=>addEventListener(v,()=>{if(AC&&AC.state!=='running')AC.resume().catch(()=>{})},{passive:true}));
+const bedTo=v=>{cancelAnimationFrame(bedF);clearTimeout(bedP);
+  if(AC){if(v>0){bed.play().catch(()=>{});ramp(gB,v,1.6)}else{ramp(gB,0,1.3);bedP=setTimeout(()=>bed.pause(),1400)}return}
+  const step=()=>{const d=v-bv;if(VOLRO||Math.abs(d)<.02){bv=v;bed.volume=v;if(v===0)bed.pause();return}bv=cl(bv+Math.sign(d)*.012);bed.volume=bv;bedF=requestAnimationFrame(step)};if(v>0)bed.play().catch(()=>{});step()};
 let bedWant=true;try{if(localStorage.getItem('still-sound')==='off')bedWant=false}catch(e){}
 const bedSet=on=>{bedOn=on;bedTo(on?1:0);$('snd').textContent=on?'SOUND OFF':'SOUND ON'};   /* the label names what a tap will do */
-$('snd').onclick=()=>{bedWant=!bedOn;try{localStorage.setItem('still-sound',bedWant?'on':'off')}catch(e){}bedSet(bedWant)};
+$('snd').onclick=()=>{acInit();bedWant=!bedOn;try{localStorage.setItem('still-sound',bedWant?'on':'off')}catch(e){}bedSet(bedWant)};
 const bedStart=e=>{if(e&&e.target&&e.target.closest&&e.target.closest('#snd,#lhere,#mini'))return;
-  if(bedWant&&!bedOn&&ep.paused){bed.play().then(()=>{bedSet(true);BEDEV.forEach(v=>removeEventListener(v,bedStart))}).catch(()=>{})}};
+  if(bedWant&&!bedOn&&ep.paused){acInit();bed.play().then(()=>{bedSet(true);BEDEV.forEach(v=>removeEventListener(v,bedStart))}).catch(()=>{})}};
 const BEDEV=['pointerdown','pointerup','click','keydown','touchend','wheel'];BEDEV.forEach(v=>addEventListener(v,bedStart,{passive:true}));
 const TOUCH=matchMedia('(hover:none)').matches;$('snd').textContent='SOUND ON';   /* phones only allow sound after a tap — say so plainly */
 /* the scripted conversation — nothing is sent in this prototype */
@@ -479,7 +490,10 @@ $('tpriv').onclick=()=>say('we keep your email only if you give it, and your wor
 /* listen here — tonight's episode, on the page */
 const ep=$('ep'),mini=$('mini'),fmt=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
 const setPP=()=>{$('mpp').textContent=ep.paused?'▶':'❚❚';$('lhere').innerHTML=ep.paused?(ep.currentTime>0?'▶&nbsp; resume':'▶&nbsp; listen here'):'❚❚&nbsp; playing'};
-const toggleEp=()=>{if(ep.paused){if(bedOn){bedOn=false;bedTo(0);$('snd').textContent='SOUND ON'}ep.play();mini.classList.add('on')}else ep.pause()};
+const toggleEp=()=>{acInit();clearTimeout(epP);if(ep.paused){if(bedOn){bedOn=false;bedTo(0);$('snd').textContent='SOUND ON'}
+    if(AC){gE.gain.cancelScheduledValues(AC.currentTime);gE.gain.value=0;ep.play();ep.currentTime<1?ramp(gE,1,1.6,.7):ramp(gE,1,.6)}else ep.play();   /* the bed eases out as the voice eases in */
+    mini.classList.add('on')}
+  else if(AC){ramp(gE,0,.7);epP=setTimeout(()=>ep.pause(),740)}else ep.pause()};
 $('lhere').onclick=e=>{e.preventDefault();toggleEp()};$('mpp').onclick=toggleEp;
 ep.addEventListener('play',setPP);ep.addEventListener('pause',setPP);ep.addEventListener('ended',()=>{setPP();mini.classList.remove('on')});
 ep.addEventListener('timeupdate',()=>{$('mtime').textContent=fmt(ep.currentTime);$('mdur').textContent=fmt(ep.duration);{const pr=(ep.currentTime/(ep.duration||1)*100)+'%',bi=$('mbar').firstElementChild;bi.style.setProperty('--pr',pr);bi.style.width=mini.classList.contains('side')?'':pr}});

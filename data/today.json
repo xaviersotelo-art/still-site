@@ -1,41 +1,37 @@
 {
- "date": "2026-12-11",
- "date_label": "december 11",
+ "date": "2026-12-12",
+ "date_label": "december 12",
  "hook": [
-  "the timing",
-  "wasn't random."
+  "look up",
+  "this weekend."
  ],
- "sub": "the calm read, in 7 minutes",
+ "sub": "the calm read, in 5 minutes",
  "hook_story": 0,
- "minutes": 7,
+ "minutes": 5,
  "stories": [
   {
-   "title": "cyberattacks on unemployment systems",
-   "lead": "Cyberattacks hit unemployment and payroll systems in at least seventeen states over the past week."
+   "title": "geminids meteor shower peak",
+   "lead": "The Geminids meteor shower reaches its peak Sunday night into Monday."
   },
   {
-   "title": "israel's new prime minister",
-   "lead": "Israel has a new prime minister."
+   "title": "hemp thc federal ban",
+   "lead": "A federal law banning the sale of hemp products containing certain levels of THC took effect this week."
   },
   {
-   "title": "russian strikes kill twenty-nine",
-   "lead": "Russian strikes across Ukraine killed twenty-nine people on Friday."
+   "title": "medicaid work requirements",
+   "lead": "Twelve states moved ahead with Medicaid work requirements on January first, declining a federal offer to delay enforcement by six months."
   },
   {
-   "title": "milwaukee mosque shooting",
-   "lead": "A shooting was reported at a mosque in Milwaukee this morning."
+   "title": "trump urges ukraine peace deal",
+   "lead": "The President of the United States urged Ukraine's president to reach a peace deal with Russia."
   },
   {
-   "title": "macaque punch dies at zoo",
-   "lead": "A young macaque monkey named Punch has died at a zoo in Japan's Chiba Prefecture."
+   "title": "belgrade explosives factory blast",
+   "lead": "An explosives factory near Belgrade, Serbia, blew up overnight."
   },
   {
-   "title": "federal hemp thc ban",
-   "lead": "A federal ban on hemp-derived THC products took effect this week."
-  },
-  {
-   "title": "guggenheim abu dhabi opens",
-   "lead": "The Guggenheim Abu Dhabi opened to the public today."
+   "title": "catalan separatist leader returns",
+   "lead": "A Catalan separatist leader returned to Spain on Saturday after nearly nine years abroad."
   }
  ],
  "audio": "today.mp3"
