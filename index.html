@@ -175,7 +175,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 #cue{all:unset;position:absolute;left:50%;transform:translateX(-50%);bottom:2.2vh;padding:8px 16px;text-align:center;font-size:11px;letter-spacing:.3em;white-space:nowrap;color:var(--soft);cursor:pointer;z-index:5}
 #cue span{display:block;font-size:24px;letter-spacing:0;line-height:.8;color:var(--ink);animation:nudge 2.4s ease-in-out infinite}
 #ui{transition:opacity .5s}#ui.top{bottom:auto;top:2.4vh}
-@media(max-width:700px){#cue{left:auto;right:3.8vw;transform:none;bottom:6.2vh;padding:8px 0;text-align:right}#cue span{text-align:right;padding-right:.1em}}
+@media(max-width:700px){#cue{left:auto;right:3.8vw;transform:none;bottom:13vh;padding:8px 0;text-align:right}#cue span{text-align:right;padding-right:.1em}}
 </style></head><body>
 <main id="plain">
 <h1>still / news</h1><p class="k">DECEMBER 11 BROADCAST</p>
@@ -393,7 +393,7 @@ function drawOrbits(p,a,t,zoom){
 }
 /* stars */
 const stars=$('stars'),sx=stars.getContext('2d'),starline=$('starline');let ST=[],RIP=[];
-const SAY=["all of it, not the nice parts.","calm by design.","a voice with no name.","news you can end the day with.","no new notifications.","rain, unreported.","nothing here is trying to scare you.","the same hard stories. a longer breath.","you can put this down whenever you like.","it will still be here in the morning.","one quiet thing at a time.","informed, not wound up.","here is what happened.","the world is still."];
+const SAY=["rain, unreported.","the tide went out. it will come back.","somewhere, a field is doing nothing at all.","the moon kept its appointment.","you are allowed to rest.","snow fell on a road no one was watching.","breathe. the day is already done.","the mountains did not check the time.","a river is taking the long way, again.","nothing is asking for you right now.","the trees are in no hurry. neither are you.","moss, growing. no further updates.","morning is coming without your help.","wind crossed an empty field tonight.","you were never meant to hold all of it.","a lake is holding the whole sky and not spilling.","three deer crossed a road. no one was late.","a lighthouse is turning for no ship in particular.","fog came in and asked for nothing.","an owl changed branches. that was all.","the desert cooled by one degree, then another.","a window was left open. the night came in.","somewhere, a kettle went quiet.","clouds passed over a city without comment.","a porch light is on for someone. they are almost home.","the ocean is practicing the same wave.","dew is arriving, one blade at a time.","a dog sighed and went back to sleep.","from up here, the borders don't show.","the last train left. the tracks are resting.","a garden is growing in the dark, unsupervised.","frost is drawing on a window for the morning.","the whales are singing underneath all of this.","the world is still."];
 function initStars(){const n=Math.round((70+W*H/22000)*3.1);let s=20261211;const rnd=()=>{s=(s+0x6D2B79F5)|0;let q=Math.imul(s^(s>>>15),1|s);q=(q+Math.imul(q^(q>>>7),61|q))^q;return((q^(q>>>14))>>>0)/4294967296};
   ST=[...Array(n)].map((_,i)=>{const k=rnd();return {x:(-.75+rnd()*2.5)*W,y:(-.55+rnd()*2.0)*H,cx:0,cy:0,r:.6+rnd()*1.7,ph:rnd()*6.3,lit:0,say:SAY[i%SAY.length],born:i%2?0:.12+rnd()*.88,
     kind:k<.80?0:k<.88?1:2,          // 0 steady shimmer · 1 twinkler (sparkles, with a tiny flare) · 2 slow breather
@@ -417,11 +417,11 @@ function drawStars(t){if(NT0<0){NT0=t;NEXTSHOOT=t+7000}const em=(t-NT0)/22000, r
       const gr=sx.createLinearGradient(hx,hy,hx-SHOOT.dx*tl,hy-SHOOT.dy*tl);gr.addColorStop(0,`rgba(246,240,224,${.9*Math.sin(q*Math.PI)})`);gr.addColorStop(1,'rgba(246,240,224,0)');
       sx.strokeStyle=gr;sx.lineWidth=1.4;sx.lineCap='round';sx.beginPath();sx.moveTo(hx,hy);sx.lineTo(hx-SHOOT.dx*tl,hy-SHOOT.dy*tl);sx.stroke()}}
   RIP=RIP.filter(r=>r.a>.01);for(const r of RIP){r.r+=1.9;r.a*=.975;sx.beginPath();sx.arc(r.x,r.y,r.r,0,7);sx.strokeStyle=`rgba(210,215,245,${r.a})`;sx.lineWidth=1;sx.stroke()}}
-$('night').addEventListener('pointerdown',e=>{const b=stage.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
+$('night').addEventListener('click',e=>{const b=stage.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
   let best=null,bd=46;for(const s of ST){const d=Math.hypot(s.cx-x,s.cy-y);if(d<bd){bd=d;best=s}}
   RIP.push({x,y,r:4,a:.55});
   const gd=$('guide'),gr=gd.getBoundingClientRect(),gx=gr.left-b.left,gy=gr.top-b.top;
-  if(!gd.classList.contains('gone')){if(Math.hypot(gx-x,gy-y)<60)best={cx:gx,cy:gy,say:SAY[0],lit:0};gd.classList.add('gone')}   // the invitation leaves after the first touch
+  if(!gd.classList.contains('gone')){if(Math.hypot(gx-x,gy-y)<60)best={cx:gx,cy:gy,say:SAY[0],lit:0};if(best)gd.classList.add('gone')}   // the invitation leaves after the first touch
   if(best){best.lit=1;const show=()=>{starline.textContent=best.say;starline.style.left=cl(best.cx+18,16,W-Math.min(W*.7,420)-16)+'px';
     starline.style.top=cl(best.cy+16,H*.16,H*.82)+'px';starline.style.opacity=1;starline._t=setTimeout(()=>starline.style.opacity=0,3300)};
     clearTimeout(starline._t);clearTimeout(starline._s);if(+starline.style.opacity>0){starline.style.opacity=0;starline._s=setTimeout(show,700)}else show()}});
@@ -546,7 +546,7 @@ function frame(t){
   $('gold').style.opacity=sm(seg(p,.895,.93))*(1-sm(seg(p,.936,.962)));
   $('dusk').style.opacity=sm(seg(p,.928,.948))*(1-seg(p,.975,.98));
   const na=sm(seg(p,.944,.974));$('night').style.opacity=na;$('night').style.pointerEvents=(na>.6&&p<.988)?'auto':'none';
-  if(na>0)drawStars(t);else NT0=-1;
+  if(na>0)drawStars(t);else{NT0=-1;$('guide').classList.remove('gone')}   /* the invitation is there again each time you arrive */
   // the phone: rises closed, then the cover swings open as you keep scrolling
   const NARROW=W<700,rise=sm(seg(q,.02,.30)),open=ease(seg(q,.38,.92)),hw=NARROW?Math.min(W*.86,H*.38):Math.min(W*.40,H*.35);
   $('ph').style.setProperty('--hw',hw+'px');
@@ -565,13 +565,13 @@ function frame(t){
   if((q>.2)!==UITOP){UITOP=q>.2;const u=$('ui'),w=UITOP;u.style.opacity=0;setTimeout(()=>{u.classList.toggle('top',w);u.style.opacity=''},520)}   /* on the last page the sound switch moves up, out of the links' way */
   $('ui').style.color=na>.5?'#9aa0c4':'';mini.classList.toggle('night',na>.5);
   requestAnimationFrame(frame)}
-const RESTS=()=>[0,...ABOUT.map((_,j)=>A0+(j+.6)*SLOT),...STORIES.map((_,j)=>S0P+(j+.6)*SLOT),S0P+(STORIES.length+.55)*SLOT,.980].map(x=>x*SPLIT).concat([1]);
+const RESTS=()=>[0,...ABOUT.map((_,j)=>A0+(j+.6)*SLOT),...STORIES.map((_,j)=>S0P+(j+.6)*SLOT),S0P+(STORIES.length+.55)*SLOT,.980].map(x=>x*SPLIT).concat([SPLIT+(1-SPLIT)*.33,1]);
 /* one gesture, one page. Every swipe / wheel flick / key carries the camera to the NEXT resting page and stops there —
    no leftover momentum can spill into the page after. A finger held on the glass still scrubs the animation by hand. */
 let UITOP=false,ri=0,nav=null,navT=0;
 const io=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
-const segDur=lo=>{const n=RESTS().length;return lo===0?5600:lo===n-3?9000:lo===n-2?4400:2700};
-const segPos=(lo,u)=>{const R=RESTS();if(lo===0){const Pm=.203*SPLIT;return u<.52?Pm*io(u/.52):Pm+(R[1]-Pm)*io((u-.52)/.48)}   // cover → first page: the mast arrives briskly, a breath, then the first line surfaces calmly
+const segDur=lo=>{const n=RESTS().length;return lo===0?7400:lo===n-4?9000:lo===n-3?3400:lo===n-2?3800:2700};
+const segPos=(lo,u)=>{const R=RESTS();if(lo===0){const Pm=.203*SPLIT;return u<.64?Pm*io(u/.64):Pm+(R[1]-Pm)*io((u-.64)/.36)}   // cover → first page: the mast arrives briskly, a breath, then the first line surfaces calmly
   return R[lo]+(R[lo+1]-R[lo])*io(u)};
 function navTick(t){const dt=Math.min(60,t-(navT||t));navT=t;if(!nav)return;
   if(nav.jump){nav.u=Math.min(1,nav.u+dt/nav.D);target=nav.a+(nav.b-nav.a)*io(nav.u);if(nav.u>=1){ri=nav.to;nav=null}return}
@@ -583,7 +583,9 @@ function step(d){const n=RESTS().length;
   const lo=d>0?ri:ri-1;if(lo<0||lo>n-2)return;nav={lo,u:d>0?0:1,v:d,boost:1}}
 function jump(to){const R=RESTS();if(nav&&nav.jump&&nav.to===to)return;const a=target,b=R[to];if(Math.abs(a-b)<1e-4){ri=to;nav=null;return}
   nav={jump:true,a,b,to,u:0,D:Math.min(6500,1500+Math.abs(b-a)*9000)}}
-$('cue').onclick=()=>step(1);$('more').onclick=()=>step(1);
+$('cue').onclick=()=>step(1);
+stage.addEventListener('click',e=>{if(!nav&&ri===RESTS().length-2&&!e.target.closest('#ui,#mini'))step(1)});   /* the closed phone: a tap opens it */
+$('more').onclick=()=>step(1);
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
   document.documentElement.classList.add('live');scrollTo(0,0);
   if(TOUCH)$('cue').firstChild.textContent='SWIPE UP';
