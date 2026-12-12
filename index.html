@@ -294,9 +294,9 @@ function buildRing(){                          // flat ticker: one orbit line th
   const ln=w=>`<i style="width:${w}px;margin:0 ${pad}px"></i>`;
   const st=NARROW?` style="white-space:normal;max-width:${W*.8}px;text-align:center;line-height:1.06;text-wrap:balance"`:'';
   run.innerHTML=ln(W*1.2)+STORIES.map((s,j)=>`<span${st}>${s[0]}</span>`+ln(j<NS-1?gap:W*1.2)).join('');
-  runS=[...run.querySelectorAll('span')];RC=runS.map(s=>s.offsetLeft+s.offsetWidth/2);
+  runS=[...run.querySelectorAll('span')];if(NARROW)runS.forEach(e=>{if(e.offsetHeight>fs*2.4)e.style.fontSize='.8em'});RC=runS.map(s=>s.offsetLeft+s.offsetWidth/2);
   const half=Math.max(fs*.8,Math.max(...runS.map(s=>s.offsetHeight))/2+fs*.2);
-  under.style.top=(RUNY+half+H*(NARROW?.035:.075))+'px';$('runlbl').style.top=(RUNY-half-H*(NARROW?.04:.05))+'px';
+  under.style.top=(RUNY+half+H*(SHORT?.025:NARROW?.035:.075))+'px';$('runlbl').style.top=(RUNY-half-H*(NARROW?.04:.05))+'px';
   under.querySelector('.l').style.fontSize=Math.max(NARROW?14:11,Math.min(H*.022,21,fs*.40))+'px';
   under.querySelector('.k').style.fontSize=Math.max(9,Math.min(15,fs*.26))+'px';
 }
@@ -310,7 +310,7 @@ $('skipT').onclick=()=>goP(S0P+.6*SLOT);
 const c1=cap.querySelector('.c1'),c2=cap.querySelector('.c2'),sweep=$('sweep'),sweepI=sweep.querySelector('i');
 c1.innerHTML='Here is what happened.'.split(' ').map(w=>`<span>${w}</span>`).join(' ');
 const words=[...c1.children];
-let STY=0,RUNY=0;
+let STY=0,RUNY=0,SHORT=false;
 let W=0,H=0,S0=1,DOT={x:0,y:0},mouse={x:0,y:0},mt={x:0,y:0};
 addEventListener('pointermove',e=>{mt.x=e.clientX/innerWidth-.5;mt.y=e.clientY/innerHeight-.5});
 function placeMast(z){                       // true re-layout: vector stays sharp at any zoom
@@ -321,18 +321,21 @@ function layout(){
   W=stage.clientWidth;H=stage.clientHeight;
   const stk=W<700;M=stk?MSK:MW;$('mast').style.display=stk?'none':'block';$('mastS').style.display=stk?'block':'none';      // phones get the stacked mast
   mast=$(stk?'mastS':'mast');dot=$(stk?'dotS':'dot');rule=$(stk?'ruleS':'rule');letters=[...mast.querySelectorAll('.L')];
-  S0=(W*1.045-W*0.025)/M.W;
-  DOT={x:W*0.025+M.dx*S0, y:W*0.025-M.pad*S0+M.dy*S0}; placeMast(1);
+  S0=(W*1.045-W*0.025)/M.W; let mx=W*0.025; SHORT=stk&&H/W<1.68;
+  if(SHORT){                         // short, wide phones (an unfolded Duo): ease the stacked mast down so the page beneath can breathe
+    const mbF=W*0.025+(M.base-M.pad)*S0, k=Math.max(.72,Math.min(1,H*.43/mbF)); if(k<1){S0*=k;mx=(W-M.W*S0)/2}
+  }
+  DOT={x:mx+M.dx*S0, y:W*0.025-M.pad*S0+M.dy*S0}; placeMast(1);
   const mb=W*0.025-M.pad*S0+M.base*S0;
-  dateEl.style.top=(mb+H*0.014)+'px';dateEl.style.left=(W*0.965-dateEl.offsetWidth)+'px';
+  dateEl.style.top=(mb+H*0.014)+'px';dateEl.style.left=(Math.min(W*0.965,mx+M.W*S0)-dateEl.offsetWidth)+'px';
   const top=mb+H*0.10; toc.style.top=top+'px';
   cap.style.top=H*0.60+'px';toc.style.display='none';
   // on phones the stacked mast owns the top; everything else centres in the space beneath the date
   const zt=parseFloat(dateEl.style.top)+dateEl.offsetHeight+H*.03, zb=H*.88;
-  STY=stk?(zt+zb)/2:H*.60; RUNY=stk?(zt+zb)/2-H*.02:H*.53;
+  STY=stk?(zt+zb)/2:H*.60; RUNY=stk?(zt+zb)/2-H*(SHORT?.045:.02):H*.53;
   story.style.top=STY+'px';run.style.top=RUNY+'px';
   const hk=document.querySelector('#card .hook');hk.style.whiteSpace='nowrap';hk.style.fontSize='100px';
-  hk.style.fontSize=100*Math.min((W*.962*1.02)/hk.scrollWidth,(H*.56)/hk.offsetHeight)+'px';
+  hk.style.fontSize=100*Math.min((W*.924)/hk.scrollWidth,(H*.56)/hk.offsetHeight)+'px';
   buildRing();
   for(const c of [rings,front,stars]){c.width=W*devicePixelRatio;c.height=H*devicePixelRatio}
   initStars();
