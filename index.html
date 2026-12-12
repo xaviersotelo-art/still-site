@@ -98,7 +98,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 #tback.on{opacity:1;pointer-events:auto}
 #tpriv{all:unset;cursor:pointer;align-self:center;font-size:.62em;letter-spacing:.14em;color:#8b8790;padding-top:.7em}
 #thread{flex:1;display:flex;flex-direction:column;gap:.55em;overflow-y:auto;scrollbar-width:none}
-#thread>*{animation:tin .7s ease both}@keyframes tin{from{opacity:0;transform:translateY(.6em)}to{opacity:1;transform:none}}
+#thread>*{animation:tin .7s ease both}#thread>.b{animation:pop .42s cubic-bezier(.2,1.25,.4,1) both;transform-origin:0 100%}#thread>.b.out{transform-origin:100% 100%}#thread>.chips{animation:fin 1.2s ease both}
+@keyframes pop{from{opacity:0;transform:scale(.72)}to{opacity:1;transform:none}}@keyframes fin{from{opacity:0}to{opacity:1}}@keyframes tin{from{opacity:0;transform:translateY(.6em)}to{opacity:1;transform:none}}
 #ph .b{max-width:86%;padding:.6em .9em;border-radius:1.2em;line-height:1.3}
 #ph .b.in{background:#e7e4dd;color:var(--ink);align-self:flex-start;border-bottom-left-radius:.3em}
 #ph .b.out{background:var(--ink);color:#fff;align-self:flex-end;border-bottom-right-radius:.3em}
@@ -120,6 +121,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 #pline{position:absolute;left:10%;right:10%;font-size:calc(var(--hw)*.066);line-height:1.25;color:#f3ead6;opacity:0;transition:opacity .9s ease;pointer-events:none}
 #ask{flex-direction:column;gap:2.4vh}
 #foot{display:flex;gap:22px;order:3;opacity:0;transition:opacity .8s}#foot a{font-size:10px;letter-spacing:.2em;color:#7f86ad;text-decoration:none}#foot a:hover{color:#e9e9f6}
+@media(max-width:700px){#foot{gap:15px}#foot a{letter-spacing:.14em}}
 #ptabs{display:flex;gap:8px;opacity:0;pointer-events:none;transition:opacity .6s}
 #ptabs button{all:unset;cursor:pointer;font-size:12px;letter-spacing:.18em;color:#9aa0c4;border:1px solid #3a4066;border-radius:99px;padding:7px 16px}
 #ptabs button.on{background:#e9e9f6;color:#0d1020;border-color:#e9e9f6}
@@ -166,6 +168,9 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 #ui button{all:unset;cursor:pointer;padding:6px 0}
 #mini{position:absolute;left:50%;bottom:1.7vh;transform:translateX(-50%);display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.12em;color:var(--soft);
   opacity:0;pointer-events:none;transition:opacity .8s,color .8s;z-index:6;font-variant-numeric:tabular-nums}
+#mini.side{left:2.6vw;bottom:auto;top:50%;transform:translateY(-50%);flex-direction:column;gap:10px;letter-spacing:.04em;font-size:10px}
+#mini.side #mbar{width:14px;height:84px;justify-content:center;align-items:flex-start}#mini.side #mbar::before{width:1px;height:84px}
+#mini.side #mbar i{width:2px;height:var(--pr,0%)}#mini.side #mbar i::after{right:-3px;top:auto;bottom:-4px}
 #mini.on{opacity:1;pointer-events:auto}#mini.on~#ui{opacity:0;pointer-events:none;transition:opacity .6s}#mini.night{color:#b6bbdc}
 #mini button{all:unset;cursor:pointer;width:26px;height:26px;border-radius:50%;border:1px solid currentColor;text-align:center;line-height:26px;font-size:9px;letter-spacing:0}
 #mbar{width:min(34vw,300px);height:14px;display:flex;align-items:center;cursor:pointer}
@@ -173,11 +178,11 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 #mbar i{display:block;height:2px;width:0;background:var(--gold);position:relative}
 #mbar i::after{content:'';position:absolute;right:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
 #cue{all:unset;position:absolute;left:50%;transform:translateX(-50%);bottom:2.2vh;padding:8px 16px;text-align:center;font-size:11px;letter-spacing:.3em;white-space:nowrap;color:var(--soft);cursor:pointer;z-index:5}
-#cue .up{display:none;animation-name:nudgeU;margin-bottom:.35em}#cue.touch .up{display:block}
+#cue .up{display:none;animation-name:nudgeU;margin-bottom:.35em}#cue span{width:1em;margin:0 auto;text-align:center}#cue.touch .up{display:block}
 @keyframes nudgeU{0%,100%{transform:rotate(180deg) translateY(0);opacity:.5}50%{transform:rotate(180deg) translateY(6px);opacity:1}}
 #cue span{display:block;font-size:24px;letter-spacing:0;line-height:.8;color:var(--ink);animation:nudge 2.4s ease-in-out infinite}
 #ui{transition:opacity .5s}#ui.top{bottom:auto;top:2.4vh}
-@media(max-width:700px){#cue{left:auto;right:3.8vw;transform:none;bottom:13vh;padding:8px 0;text-align:right}#cue span{text-align:right;padding-right:.1em}}
+@media(max-width:700px){#cue{left:auto;right:3.8vw;transform:none;bottom:13vh;padding:8px 0;text-align:right}#cue span{margin-left:auto;margin-right:0}}
 </style></head><body>
 <main id="plain">
 <h1>still / news</h1><p class="k">DECEMBER 11 BROADCAST</p>
@@ -395,9 +400,10 @@ function drawOrbits(p,a,t,zoom){
 }
 /* stars */
 const stars=$('stars'),sx=stars.getContext('2d'),starline=$('starline');let ST=[],RIP=[];
-const SAY=["rain, unreported.","the tide went out. it will come back.","somewhere, a field is doing nothing at all.","the moon kept its appointment.","you are allowed to rest.","snow fell on a road no one was watching.","breathe. the day is already done.","the mountains did not check the time.","a river is taking the long way, again.","nothing is asking for you right now.","the trees are in no hurry. neither are you.","moss, growing. no further updates.","morning is coming without your help.","wind crossed an empty field tonight.","you were never meant to hold all of it.","a lake is holding the whole sky and not spilling.","three deer crossed a road. no one was late.","a lighthouse is turning for no ship in particular.","fog came in and asked for nothing.","an owl changed branches. that was all.","the desert cooled by one degree, then another.","a window was left open. the night came in.","somewhere, a kettle went quiet.","clouds passed over a city without comment.","a porch light is on for someone. they are almost home.","the ocean is practicing the same wave.","dew is arriving, one blade at a time.","a dog sighed and went back to sleep.","from up here, the borders don't show.","the last train left. the tracks are resting.","a garden is growing in the dark, unsupervised.","frost is drawing on a window for the morning.","the whales are singing underneath all of this.","the world is still."];
+const SAY=["rain, unreported.", "the tide went out. it will come back.", "somewhere, a field is doing nothing at all.", "the moon kept its appointment.", "you are allowed to rest.", "snow fell on a road no one was watching.", "breathe. the day is already done.", "the mountains did not check the time.", "a river is taking the long way, again.", "nothing is asking for you right now.", "the trees are in no hurry. neither are you.", "moss, growing. no further updates.", "morning is coming without your help.", "wind crossed an empty field tonight.", "you were never meant to hold all of it.", "a lake is holding the whole sky and not spilling.", "three deer crossed a road. no one was late.", "a lighthouse is turning for no ship in particular.", "fog came in and asked for nothing.", "an owl changed branches. that was all.", "the desert cooled by one degree, then another.", "a window was left open. the night came in.", "somewhere, a kettle went quiet.", "clouds passed over a city without comment.", "a porch light is on for someone. they are almost home.", "the ocean is practicing the same wave.", "dew is arriving, one blade at a time.", "a dog sighed and went back to sleep.", "from up here, the borders don't show.", "the last train left. the tracks are resting.", "a garden is growing in the dark, unsupervised.", "frost is drawing on a window for the morning.", "the whales are singing underneath all of this.", "the world is still.", "all of it, not the nice parts.", "calm by design.", "a voice with no name.", "news you can end the day with.", "no new notifications.", "nothing here is trying to scare you.", "the same hard stories. a longer breath.", "you can put this down whenever you like.", "it will still be here in the morning.", "one quiet thing at a time.", "informed, not wound up.", "here is what happened.", "a heron is standing very still. it is working.", "the grass is growing at its usual speed.", "a cat is watching a wall. all is well.", "somewhere, bread is rising overnight.", "this light left a long time ago. no rush.", "a boat is tied up, rocking itself to sleep.", "the bees are home.", "a streetlight is keeping an empty corner company.", "the snow is making everything quieter on purpose.", "a tree let go of one leaf and kept the rest.", "the horizon is right where you left it.", "it is raining on the sea. nobody minds.", "a stream said the same thing all day.", "the night shift of crickets has begun."];
+let DECK=[];const nextSay=()=>{if(!DECK.length){DECK=SAY.slice();for(let k=DECK.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[DECK[k],DECK[r]]=[DECK[r],DECK[k]]}}return DECK.pop()};   /* no line repeats until all of them have been heard */
 function initStars(){const n=Math.round((70+W*H/22000)*3.1);let s=20261211;const rnd=()=>{s=(s+0x6D2B79F5)|0;let q=Math.imul(s^(s>>>15),1|s);q=(q+Math.imul(q^(q>>>7),61|q))^q;return((q^(q>>>14))>>>0)/4294967296};
-  ST=[...Array(n)].map((_,i)=>{const k=rnd();return {x:(-.75+rnd()*2.5)*W,y:(-.55+rnd()*2.0)*H,cx:0,cy:0,r:.6+rnd()*1.7,ph:rnd()*6.3,lit:0,say:SAY[i%SAY.length],born:i%2?0:.12+rnd()*.88,
+  ST=[...Array(n)].map((_,i)=>{const k=rnd();return {x:(-.75+rnd()*2.5)*W,y:(-.55+rnd()*2.0)*H,cx:0,cy:0,r:.6+rnd()*1.7,ph:rnd()*6.3,lit:0,say:'',born:i%2?0:.12+rnd()*.88,
     kind:k<.80?0:k<.88?1:2,          // 0 steady shimmer · 1 twinkler (sparkles, with a tiny flare) · 2 slow breather
     sp:.6+rnd()*1.1,warm:rnd()<.14}})}
 let NT0=-1,SHOOT=null,NEXTSHOOT=0;
@@ -423,8 +429,8 @@ $('night').addEventListener('click',e=>{const b=stage.getBoundingClientRect(),x=
   let best=null,bd=46;for(const s of ST){const d=Math.hypot(s.cx-x,s.cy-y);if(d<bd){bd=d;best=s}}
   RIP.push({x,y,r:4,a:.55});
   const gd=$('guide'),gr=gd.getBoundingClientRect(),gx=gr.left-b.left,gy=gr.top-b.top;
-  if(!gd.classList.contains('gone')){if(Math.hypot(gx-x,gy-y)<60)best={cx:gx,cy:gy,say:SAY[0],lit:0};if(best)gd.classList.add('gone')}   // the invitation leaves after the first touch
-  if(best){best.lit=1;const show=()=>{starline.textContent=best.say;starline.style.left=cl(best.cx+18,16,W-Math.min(W*.7,420)-16)+'px';
+  if(!gd.classList.contains('gone')){if(Math.hypot(gx-x,gy-y)<60)best={cx:gx,cy:gy,say:'rain, unreported.',lit:0};if(best)gd.classList.add('gone')}   // the invitation leaves after the first touch
+  if(best){best.lit=1;if(!best.say)best.say=nextSay();const show=()=>{starline.textContent=best.say;starline.style.left=cl(best.cx+18,16,W-Math.min(W*.7,420)-16)+'px';
     starline.style.top=cl(best.cy+16,H*.16,H*.82)+'px';starline.style.opacity=1;starline._t=setTimeout(()=>starline.style.opacity=0,3300)};
     clearTimeout(starline._t);clearTimeout(starline._s);if(+starline.style.opacity>0){starline.style.opacity=0;starline._s=setTimeout(show,700)}else show()}});
 /* grain */
@@ -456,7 +462,8 @@ const sendVoice=d=>{if(!LIVE)return;fetch('/',{method:'POST',headers:{'Content-T
 async function emailStep(){await say('one quiet email each evening. unsubscribe anytime.',500);
   let ok=false,em='';while(!ok){em=await field('EMAIL','you@example.com');ok=subscribe(em);if(!ok)await say("that doesn't look like an email. try once more?",400)}
   await say('check your inbox. confirm your email and the first one arrives tomorrow evening.',600);return em}
-async function converse(){GEN++;$('tback').classList.remove('on');thread.innerHTML='';await say('the world is still.',300);await say('what brings you here?',900);
+async function converse(){GEN++;$('tback').classList.remove('on');thread.innerHTML='';await say('the world is still.',700);await say('what brings you here?',1500);
+  {const g0=GEN;await new Promise(r=>setTimeout(r,1000));if(g0!==GEN)return}
   const c=await chips(['keep me in the loop','I have a story','I have an idea']);
   $('tback').classList.add('on');
   if(c==='keep me in the loop'){await emailStep()}
@@ -475,16 +482,17 @@ const setPP=()=>{$('mpp').textContent=ep.paused?'▶':'❚❚';$('lhere').innerH
 const toggleEp=()=>{if(ep.paused){if(bedOn){bedOn=false;bedTo(0);$('snd').textContent='SOUND ON'}ep.play();mini.classList.add('on')}else ep.pause()};
 $('lhere').onclick=e=>{e.preventDefault();toggleEp()};$('mpp').onclick=toggleEp;
 ep.addEventListener('play',setPP);ep.addEventListener('pause',setPP);ep.addEventListener('ended',()=>{setPP();mini.classList.remove('on')});
-ep.addEventListener('timeupdate',()=>{$('mtime').textContent=fmt(ep.currentTime);$('mdur').textContent=fmt(ep.duration);$('mbar').firstElementChild.style.width=(ep.currentTime/(ep.duration||1)*100)+'%'});
-$('mbar').onclick=e=>{const r=$('mbar').getBoundingClientRect();if(ep.duration)ep.currentTime=cl((e.clientX-r.left)/r.width)*ep.duration};
+ep.addEventListener('timeupdate',()=>{$('mtime').textContent=fmt(ep.currentTime);$('mdur').textContent=fmt(ep.duration);{const pr=(ep.currentTime/(ep.duration||1)*100)+'%',bi=$('mbar').firstElementChild;bi.style.setProperty('--pr',pr);bi.style.width=mini.classList.contains('side')?'':pr}});
+$('mbar').onclick=e=>{const r=$('mbar').getBoundingClientRect();if(ep.duration)ep.currentTime=cl(mini.classList.contains('side')?(e.clientY-r.top)/r.height:(e.clientX-r.left)/r.width)*ep.duration};
 let conversed=false,MOBV='talk',PX=null;
-[...$('ptabs').children].forEach(b=>b.onclick=()=>{MOBV=b.dataset.v;[...$('ptabs').children].forEach(k=>k.classList.toggle('on',k===b))});
+const setMob=v=>{MOBV=v;[...$('ptabs').children].forEach(k=>k.classList.toggle('on',k.dataset.v===v))};
+[...$('ptabs').children].forEach(b=>b.onclick=()=>setMob(b.dataset.v));
 $('tback').onclick=()=>converse();
 const psky=$('psky'),pline=$('pline');
 psky.addEventListener('pointerdown',e=>{const r=psky.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,bd=1e9;
   psky.querySelectorAll('i').forEach(s=>{const q=s.getBoundingClientRect(),d=Math.hypot(q.left-r.left-x,q.top-r.top-y);if(d<bd){bd=d;best=s}});
   psky.querySelector('.pg').style.opacity=0;if(!best)return;psky.querySelectorAll('i.lit').forEach(s=>s.classList.remove('lit'));best.classList.add('lit');
-  const show=()=>{pline.textContent=SAY[(+best.dataset.s)%SAY.length];pline.style.top=Math.min(78,Math.max(8,parseFloat(best.style.top)+5))+'%';pline.style.opacity=1;pline._t=setTimeout(()=>{pline.style.opacity=0;best.classList.remove('lit')},3300)};
+  const show=()=>{pline.textContent=best._say||(best._say=nextSay());pline.style.top=Math.min(78,Math.max(8,parseFloat(best.style.top)+5))+'%';pline.style.opacity=1;pline._t=setTimeout(()=>{pline.style.opacity=0;best.classList.remove('lit')},3300)};
   clearTimeout(pline._t);clearTimeout(pline._s);if(+pline.style.opacity>0){pline.style.opacity=0;pline._s=setTimeout(show,700)}else show()});
 /* the scroll camera */
 let P=0,target=0,curI=-1;
@@ -565,7 +573,7 @@ function frame(t){
   g.style.transform=`translate(${Math.round(Math.random()*40)}px,${Math.round(Math.random()*40)}px)`;
   g.style.mixBlendMode=na>.5?'screen':'multiply';g.style.opacity=.075*(1-na);        // paper keeps its grain; the night sky stays clear
   if((q>.2)!==UITOP){UITOP=q>.2;const u=$('ui'),w=UITOP;u.style.opacity=0;setTimeout(()=>{u.classList.toggle('top',w);u.style.opacity=''},520)}   /* on the last page the sound switch moves up, out of the links' way */
-  $('ui').style.color=na>.5?'#9aa0c4':'';mini.classList.toggle('night',na>.5);
+  $('ui').style.color=na>.5?'#9aa0c4':'';mini.classList.toggle('night',na>.5);{const sd=W<700&&q>.2;if(sd!==mini.classList.contains('side')){mini.classList.toggle('side',sd);$('mbar').firstElementChild.style.width=sd?'':$('mbar').firstElementChild.style.getPropertyValue('--pr')}}
   requestAnimationFrame(frame)}
 const RESTS=()=>[0,...ABOUT.map((_,j)=>A0+(j+.6)*SLOT),...STORIES.map((_,j)=>S0P+(j+.6)*SLOT),S0P+(STORIES.length+.55)*SLOT,.980].map(x=>x*SPLIT).concat([SPLIT+(1-SPLIT)*.33,1]);
 /* one gesture, one page. Every swipe / wheel flick / key carries the camera to the NEXT resting page and stops there —
@@ -600,9 +608,13 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
     if(k==='ArrowDown'||k==='PageDown'||k===' '){e.preventDefault();step(1)}else if(k==='ArrowUp'||k==='PageUp'){e.preventDefault();step(-1)}
     else if(k==='Home'){e.preventDefault();jump(0)}else if(k==='End'){e.preventDefault();jump(RESTS().length-1)}});
   /* touch: the finger scrubs the page it is leaving; letting go commits to the next page (or settles back after a tiny move) */
+  let hx=0,hy=0;   /* on the open phone, a sideways swipe turns between the conversation and the little sky */
+  addEventListener('touchstart',e=>{hx=e.touches[0].clientX;hy=e.touches[0].clientY},{passive:true});
+  addEventListener('touchend',e=>{const c=e.changedTouches[0];if(!c)return;const dx=c.clientX-hx,dy=c.clientY-hy;
+    if(W<700&&!nav&&ri===RESTS().length-1&&Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.4&&!(e.target.closest&&e.target.closest('input,textarea')))setMob(dx<0?'stars':'talk')},{passive:true});
   let ty=null,tdrag=false,tbusy=false;
   addEventListener('touchstart',e=>{if(e.touches.length>1||inner(e)){ty=null;return}ty=e.touches[0].clientY;tdrag=false;tbusy=!!(nav&&(nav.jump||nav.v))},{passive:true});
-  addEventListener('touchmove',e=>{if(ty===null)return;e.preventDefault();const dy=ty-e.touches[0].clientY;if(tbusy||Math.abs(dy)<8)return;
+  addEventListener('touchmove',e=>{if(ty===null)return;e.preventDefault();const dy=ty-e.touches[0].clientY;if(tbusy||Math.abs(dy)<8||Math.abs(e.touches[0].clientX-hx)>Math.abs(dy)*1.2)return;
     const d=dy>0?1:-1,lo=d>0?ri:ri-1,n=RESTS().length;if(lo<0||lo>n-2){if(tdrag){nav=null;target=RESTS()[ri]}return}
     const f=Math.min(lo===0?.04:.2,(Math.abs(dy)-8)/(H*.85));tdrag=true;nav={lo,u:d>0?f:1-f,v:0,d,boost:1}},{passive:false});
   addEventListener('touchend',e=>{if(ty===null)return;const dy=ty-(e.changedTouches[0]?e.changedTouches[0].clientY:ty);ty=null;
