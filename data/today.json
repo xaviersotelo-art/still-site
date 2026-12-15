@@ -1,37 +1,37 @@
 {
- "date": "2026-12-12",
- "date_label": "december 12",
+ "date": "2026-12-15",
+ "date_label": "december 15",
  "hook": [
-  "look up",
-  "this weekend."
+  "who wasn't",
+  "invited."
  ],
- "sub": "the calm read, in 5 minutes",
+ "sub": "the calm read, in 6 minutes",
  "hook_story": 0,
- "minutes": 5,
+ "minutes": 6,
  "stories": [
   {
-   "title": "geminids meteor shower peak",
-   "lead": "The Geminids meteor shower reaches its peak Sunday night into Monday."
+   "title": "g20 summit in miami",
+   "lead": "The G20 summit in Miami wrapped up today, hosted by the President of the United States."
   },
   {
-   "title": "hemp thc federal ban",
-   "lead": "A federal law banning the sale of hemp products containing certain levels of THC took effect this week."
+   "title": "russia-ukraine prisoner exchange",
+   "lead": "Russia and Ukraine carried out their largest prisoner exchange of the war on Tuesday."
   },
   {
-   "title": "medicaid work requirements",
-   "lead": "Twelve states moved ahead with Medicaid work requirements on January first, declining a federal offer to delay enforcement by six months."
+   "title": "immigration officer charged with murder",
+   "lead": "A federal immigration officer was charged with murder in Minneapolis."
   },
   {
-   "title": "trump urges ukraine peace deal",
-   "lead": "The President of the United States urged Ukraine's president to reach a peace deal with Russia."
+   "title": "democrats' epstein investigation plan",
+   "lead": "House Democrats released a plan to renew their investigation into Jeffrey Epstein and his associates."
   },
   {
-   "title": "belgrade explosives factory blast",
-   "lead": "An explosives factory near Belgrade, Serbia, blew up overnight."
+   "title": "social security trust fund shortfall",
+   "lead": "Social Security's retirement trust fund is projected to run short of reserves in 2032."
   },
   {
-   "title": "catalan separatist leader returns",
-   "lead": "A Catalan separatist leader returned to Spain on Saturday after nearly nine years abroad."
+   "title": "european human spaceflight programme",
+   "lead": "European space ministers voted to develop an independent human spaceflight programme."
   }
  ],
  "audio": "today.mp3"
