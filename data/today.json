@@ -1,37 +1,45 @@
 {
- "date": "2026-12-17",
- "date_label": "december 17",
+ "date": "2026-12-18",
+ "date_label": "december 18",
  "hook": [
-  "the files",
-  "are open."
+  "one dinner",
+  "two stories."
  ],
- "sub": "the calm read, in 6 minutes",
+ "sub": "the calm read, in 7 minutes",
  "hook_story": 0,
- "minutes": 6,
+ "minutes": 7,
  "stories": [
   {
-   "title": "epstein transparency veto override",
-   "lead": "Congress voted to override a presidential veto of a second Epstein transparency bill."
+   "title": "xi-trump dinner account",
+   "lead": "China published an account of a dinner between its leader and the President of the United States, saying the president told him that Washington did not support Taiwan's leadership."
   },
   {
-   "title": "thirty thousand migrant children deported",
-   "lead": "Immigration courts ordered more than thirty thousand unaccompanied migrant children to leave the United States so far in 2026, more than any year in the previous decade."
+   "title": "faa ai warning letter",
+   "lead": "A federal air traffic controller sent a warning letter to Congress about an FAA artificial intelligence tool."
   },
   {
-   "title": "ai chip smuggling senate hearing",
-   "lead": "The United States Commerce Secretary faced a Senate hearing Thursday over the smuggling of advanced AI chips to China."
+   "title": "new farm bill passed",
+   "lead": "Congress passed a new farm bill with broad support in both chambers."
   },
   {
-   "title": "india-eu free trade agreement",
-   "lead": "India and the European Union signed a free trade agreement today."
+   "title": "epstein files veto override",
+   "lead": "Congress voted to override a presidential veto on the Epstein Files Transparency Act."
   },
   {
-   "title": "un climate loss and damage grants",
-   "lead": "Five countries received their first grants from a United Nations climate loss and damage fund."
+   "title": "singer's home struck by gunfire",
+   "lead": "Gunfire struck a singer's Beverly Hills home in March, while she, her partner, and their three children were inside."
   },
   {
-   "title": "us population growth and state losses",
-   "lead": "The United States added roughly half a million people in the year through July 2026, but seventeen states and Washington, D.C. lost residents, the most to do so since the end of World War II."
+   "title": "house democrats' new agenda",
+   "lead": "The House Democratic leader outlined his party's agenda for the new Congress."
+  },
+  {
+   "title": "elizabeth holmes court motion",
+   "lead": "The founder of Theranos filed a new motion in federal court this week."
+  },
+  {
+   "title": "federal hemp thc ban",
+   "lead": "A federal ban on most hemp-derived THC products took effect last week."
   }
  ],
  "audio": "today.mp3"
