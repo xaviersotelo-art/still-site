@@ -1,45 +1,41 @@
 {
- "date": "2026-12-18",
- "date_label": "december 18",
+ "date": "2026-12-19",
+ "date_label": "december 19",
  "hook": [
-  "one dinner",
-  "two stories."
+  "ten times",
+  "stronger."
  ],
  "sub": "the calm read, in 7 minutes",
  "hook_story": 0,
  "minutes": 7,
  "stories": [
   {
-   "title": "xi-trump dinner account",
-   "lead": "China published an account of a dinner between its leader and the President of the United States, saying the president told him that Washington did not support Taiwan's leadership."
+   "title": "orphines spreading across states",
+   "lead": "A new class of synthetic opioid called orphines has spread to more than two dozen states across the country."
   },
   {
-   "title": "faa ai warning letter",
-   "lead": "A federal air traffic controller sent a warning letter to Congress about an FAA artificial intelligence tool."
+   "title": "israeli west bank operation",
+   "lead": "Israel launched a major military operation across the occupied West Bank."
   },
   {
-   "title": "new farm bill passed",
-   "lead": "Congress passed a new farm bill with broad support in both chambers."
+   "title": "drone attacks on cargo ships",
+   "lead": "Three cargo ships were attacked by drones in Romanian waters on Friday."
   },
   {
-   "title": "epstein files veto override",
-   "lead": "Congress voted to override a presidential veto on the Epstein Files Transparency Act."
+   "title": "anthropic and openai safety concerns",
+   "lead": "Former employees of Anthropic and OpenAI described safety concerns at both companies in court filings this week."
   },
   {
-   "title": "singer's home struck by gunfire",
-   "lead": "Gunfire struck a singer's Beverly Hills home in March, while she, her partner, and their three children were inside."
+   "title": "brooklyn funeral for beaten chef",
+   "lead": "Hundreds gathered in Brooklyn on Friday for the funeral of a Chinese immigrant and chef who died after being beaten on the subway."
   },
   {
-   "title": "house democrats' new agenda",
-   "lead": "The House Democratic leader outlined his party's agenda for the new Congress."
+   "title": "somali refugee deportations",
+   "lead": "The United States government moved to deport thousands of Somali refugees who have not yet received permanent residency."
   },
   {
-   "title": "elizabeth holmes court motion",
-   "lead": "The founder of Theranos filed a new motion in federal court this week."
-  },
-  {
-   "title": "federal hemp thc ban",
-   "lead": "A federal ban on most hemp-derived THC products took effect last week."
+   "title": "private school tax credit",
+   "lead": "Congress passed a new federal tax credit aimed at directing public money toward private and religious schools."
   }
  ],
  "audio": "today.mp3"
