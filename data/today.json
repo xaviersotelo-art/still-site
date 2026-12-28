@@ -1,37 +1,37 @@
 {
- "date": "2026-12-23",
- "date_label": "december 23",
+ "date": "2026-12-28",
+ "date_label": "december 28",
  "hook": [
-  "one storm",
-  "three problems."
+  "the 1823",
+  "rule returned."
  ],
  "sub": "the calm read, in 6 minutes",
  "hook_story": 0,
  "minutes": 6,
  "stories": [
   {
-   "title": "winter storm disrupts holiday travel",
-   "lead": "A winter storm is disrupting holiday travel across the Midwest and East Coast."
+   "title": "us attack on cuba",
+   "lead": "The President of the United States ordered an attack on Cuba, citing the Monroe Doctrine as justification."
   },
   {
-   "title": "health insurance enrollment declining",
-   "lead": "Fewer people are signing up for health insurance through the federal marketplace this open enrollment season."
+   "title": "ai chip export bill veto",
+   "lead": "The President of the United States said he will not sign a bill that would tighten limits on AI chip exports to China."
   },
   {
-   "title": "psychedelic medicine for depression",
-   "lead": "The Food and Drug Administration will decide next year whether to approve the first psychedelic medicine for depression."
+   "title": "singapore data center charges",
+   "lead": "Singapore filed criminal charges against a local data center company."
   },
   {
-   "title": "epstein files transparency act",
-   "lead": "The United States Congress passed the Epstein Files Transparency Act II into law."
+   "title": "gaza death toll hits 75,000",
+   "lead": "Gaza's Health Ministry says the Palestinian death toll from the Israel-Hamas war has reached seventy-five thousand."
   },
   {
-   "title": "russian air strikes on ukraine",
-   "lead": "Russia launched air strikes across Ukraine overnight."
+   "title": "overnight us airstrikes on cuba",
+   "lead": "The United States carried out airstrikes on Cuba overnight."
   },
   {
-   "title": "somali refugee deportations blocked",
-   "lead": "A federal judge temporarily blocked the administration's plan to deport thousands of Somali refugees."
+   "title": "six-minute total solar eclipse",
+   "lead": "A total solar eclipse will cross ten countries this summer, lasting more than six minutes."
   }
  ],
  "audio": "today.mp3"
