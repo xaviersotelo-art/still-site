@@ -1,37 +1,41 @@
 {
- "date": "2026-12-28",
- "date_label": "december 28",
+ "date": "2026-12-30",
+ "date_label": "december 30",
  "hook": [
-  "the 1823",
-  "rule returned."
+  "someone got in",
+  "on christmas."
  ],
- "sub": "the calm read, in 6 minutes",
+ "sub": "the calm read, in 7 minutes",
  "hook_story": 0,
- "minutes": 6,
+ "minutes": 7,
  "stories": [
   {
-   "title": "us attack on cuba",
-   "lead": "The President of the United States ordered an attack on Cuba, citing the Monroe Doctrine as justification."
+   "title": "google ai systems hacked",
+   "lead": "A hacker broke into Google's internal AI systems on Christmas Eve and Christmas Day."
   },
   {
-   "title": "ai chip export bill veto",
-   "lead": "The President of the United States said he will not sign a bill that would tighten limits on AI chip exports to China."
+   "title": "promised a free cuba",
+   "lead": "The President of the United States promised a free Cuba at a meeting of Latin American allies Tuesday evening, one day after the United States launched strikes on Havana."
   },
   {
-   "title": "singapore data center charges",
-   "lead": "Singapore filed criminal charges against a local data center company."
+   "title": "ukraine-russia ceasefire",
+   "lead": "A second ceasefire between Ukraine and Russia took effect late Wednesday, running until the evening of January first."
   },
   {
-   "title": "gaza death toll hits 75,000",
-   "lead": "Gaza's Health Ministry says the Palestinian death toll from the Israel-Hamas war has reached seventy-five thousand."
+   "title": "un without a secretary-general",
+   "lead": "The United Nations begins 2027 without a permanent secretary-general for the first time in sixty-five years."
   },
   {
-   "title": "overnight us airstrikes on cuba",
-   "lead": "The United States carried out airstrikes on Cuba overnight."
+   "title": "pennsylvania senator's new committee post",
+   "lead": "The Pennsylvania senator was appointed to the Senate Foreign Relations Committee."
   },
   {
-   "title": "six-minute total solar eclipse",
-   "lead": "A total solar eclipse will cross ten countries this summer, lasting more than six minutes."
+   "title": "greece's social media ban",
+   "lead": "Greece will ban children under fifteen from major social media platforms starting January first."
+  },
+  {
+   "title": "water returning to iraq's marshes",
+   "lead": "Water is returning to Iraq's central marshes after five years of drought."
   }
  ],
  "audio": "today.mp3"
